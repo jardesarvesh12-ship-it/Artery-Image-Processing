@@ -1,0 +1,30 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data, DICOMs & large model weights
+data/raw/
+data/processed/
+weights/*.pt
+weights/*.pth
+weights/*.onnx
+!weights/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Outputs, logs & OS artifacts
+outputs/
+logs/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+# From-Scratch TinyRAUNet Training Configuration
+model:
+  architecture: "TinyRAUNet"
+  pretrained_weights: "NONE"
+  base_channels: 16
+
+dataset:
+  arcade_root: "data/raw/arcade/arcade"
+  task: "syntax"
+  image_size: 512
+
+training:
+  epochs: 10
+  batch_size: 8
+  lr: 0.0008
+  weight_decay: 0.0001
+  num_workers: 0
+  seed: 42
+
+outputs:
+  checkpoint_path: "weights/fs_coronary_best.pt"
+  onnx_path: "weights/fs_coronary.onnx"
+  metadata_path: "weights/fs_coronary_meta.json"

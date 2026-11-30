@@ -1,0 +1,24 @@
+# Pre-Trained (PT) MobileNetV3-Small Coronary UNet Fine-Tuning Config
+model:
+  architecture: "MobileNetV3CoronaryUNet"
+  pretrained_weights: "MobileNet_V3_Small_Weights.DEFAULT"
+  freeze_encoder_stages: 0
+
+dataset:
+  arcade_root: "data/raw/arcade"
+  task: "syntax"
+  image_size: 512
+
+training:
+  epochs: 8
+  batch_size: 8
+  encoder_lr: 0.00015
+  decoder_lr: 0.0008
+  weight_decay: 0.0001
+  num_workers: 0
+  seed: 42
+
+outputs:
+  checkpoint_path: "weights/pt_coronary_best.pt"
+  onnx_path: "weights/pt_coronary.onnx"
+  metadata_path: "weights/pt_coronary_meta.json"

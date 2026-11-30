@@ -1,0 +1,16 @@
+# Real-Time Latency & Throughput Benchmark Configuration
+latency_budget:
+  max_frame_latency_ms: 36.0
+  min_target_fps: 27.78
+  batch_size: 1
+
+benchmark:
+  warmup_runs: 15
+  measured_runs: 100
+  resolutions:
+    - [512, 512]
+    - [256, 256]
+    - [1024, 1024]
+  bit_depths: [16, 8]
+  collect_cpu_memory: true
+  collect_gpu_telemetry: true

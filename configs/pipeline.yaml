@@ -1,0 +1,34 @@
+# Core 16-bit Coronary Artery Enhancement Pipeline Configuration
+project:
+  name: "AI-Powered Cardiology Coronary Artery Image Enhancement System"
+  research_disclaimer: "Research and demonstration system only; not clinically validated for diagnostic use."
+
+image_io:
+  supported_extensions: [".dcm", ".png", ".tif", ".tiff", ".pgm", ".jpg", ".jpeg", ".npz"]
+  preserve_16bit_export: true
+  default_export_format: "png16"
+  target_matrix_size: [512, 512]
+  allow_dynamic_resolution: true
+
+normalization:
+  compute_dtype: "float32"
+  invert_monochrome1: true
+  apply_dicom_rescale: true
+  percentile_clip_low: 0.2
+  percentile_clip_high: 99.8
+
+classical:
+  denoise_method: "bilateral"        # bilateral | gaussian | guided (bilateral selected via Phase 4 benchmark)
+  clahe_clip_limit: 1.2
+  clahe_tile_grid_size: [8, 8]
+  clahe_blend: 0.20
+  background_kernel_size: 31         # Odd kernel for morphological/rolling background estimation
+  frangi_sigmas: [1.0, 2.0, 3.5]
+  enhancement_alpha: 0.55
+
+models:
+  default_backend: "classical"       # classical | pretrained | from_scratch
+  batch_size: 1
+  use_onnx_runtime: true
+  onnx_threads: 4
+  anti_hallucination_gain_cap: 0.65  # Bounded residual enhancement ceiling

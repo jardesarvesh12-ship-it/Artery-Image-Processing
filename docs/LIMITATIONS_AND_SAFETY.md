@@ -1,0 +1,7 @@
+# Limitations, Safety & Scientific Integrity
+
+1. **Research & Demonstration Only:** This software is a research and engineering demonstration system for medical image processing. It is **not** a clinically validated medical device and must **not** be used for clinical diagnosis, interventional guidance, or patient care decisions.
+2. **2D Projection Physics Limits:** X-ray coronary angiography superimposes contrast-filled arteries, ribs, spine, lungs, diaphragm, and medical hardware onto a single 2D plane. Complete removal of all rib/spine shadows across crossing vessel segments is physically impossible in single-frame 2D projections without risking loss of fine collateral vessels; therefore, suppression is tuned conservatively to preserve vascular continuity.
+3. **Anti-Hallucination Policy:** Enhancement outputs are bounded residual/attention modulations of real input contrast. Models are not permitted to generate unconstrained synthetic textures or fabricated vessels.
+4. **Bit-Depth Provenance:** Public datasets such as ARCADE and DCA1 are published as 8-bit frames exported from DICOM. When 8-bit inputs are loaded, the system explicitly records `source_bit_depth = 8` in `FrameMetadata` and `BitDepthAudit` rather than misrepresenting them as native 16-bit acquisitions.
+5. **Hardware-Dependent Latency:** Real-time $\le 36\text{ ms}$ ($\ge 27.78\text{ FPS}$) performance depends on input resolution and compute hardware and is only claimed after empirical warm-up and measurement on the target machine.

@@ -1,0 +1,28 @@
+# Core Deep Learning & ONNX Runtime
+torch==2.12.0
+torchvision==0.27.0
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.26.0
+
+# 16-Bit Medical & Scientific Image Processing
+numpy==2.3.5
+scipy==1.16.3
+opencv-python-headless==4.13.0.92
+pydicom==3.0.2
+pillow==12.0.0
+scikit-image==0.26.0
+scikit-learn==1.7.2
+matplotlib==3.10.7
+
+# Backend API & Configuration
+fastapi==0.136.3
+uvicorn==0.48.0
+pydantic==2.13.4
+python-multipart==0.0.32
+pyyaml==6.0.3
+
+# Benchmarking & Testing
+psutil==7.2.1
+httpx==0.28.1
+pytest==9.1.0
